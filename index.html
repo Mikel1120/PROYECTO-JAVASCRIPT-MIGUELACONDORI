@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Impacto Económico Familiar — Bolivia</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/script.js"></script>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#simulador">Simulador</a></li>
+      <li><a href="#casos-estudio">Casos de estudio</a></li>
+      <li><a href="#sim-carburante">Carburante</a></li>
+      <li><a href="#sim-transporte">Transporte</a></li>
+      <li><a href="#sim-carburante">Carburante</a></li>
+      <li><a href="#sim-transporte">Transporte</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+      <li><a href="#creditos">Créditos</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <header id="inicio">
+      <h1>Simulador de Impacto Económico Familiar</h1>
+      <p>
+        Calculá cuánto ha aumentado el gasto en tu canasta básica durante los períodos
+        de bloqueos en Bolivia. Ingresá tu gasto mensual habitual en cada producto
+        y obtené un análisis detallado del impacto en tu presupuesto.
+      </p>
+    </header>
+
+    <section id="contexto" aria-labelledby="h2-contexto">
+      <h2 id="h2-contexto">Contexto del problema</h2>
+      <div class="card">
+        <p>
+          Bolivia atravesó períodos de bloqueos de carreteras y escasez de carburantes
+          que afectaron el abastecimiento y distribución de alimentos en todo el país.
+          Como consecuencia, los precios de la canasta básica registraron incrementos significativos.
+        </p>
+        <p style="margin-top: 10px;">
+          Este simulador aplica el Escenario B (Simulador de precios de alimentos),
+          calculando el gasto estimado actual según porcentajes de incremento observados
+          durante la crisis. Su objetivo es educativo.
+        </p>
+        <div class="stats-fila">
+          <div class="stat-box">
+            <span class="valor">+78%</span>
+            <span class="etiqueta">Pollo</span>
+          </div>
+          <div class="stat-box">
+            <span class="valor">+70%</span>
+            <span class="etiqueta">Verduras</span>
+          </div>
+          <div class="stat-box">
+            <span class="valor">+60%</span>
+            <span class="etiqueta">Papa</span>
+          </div>
+          <div class="stat-box">
+            <span class="valor">+50%</span>
+            <span class="etiqueta">Huevo</span>
+          </div>
+          <div class="stat-box">
+            <span class="valor">+30%</span>
+            <span class="etiqueta">Arroz</span>
+          </div>
+          <div class="stat-box">
+            <span class="valor">+25%</span>
+            <span class="etiqueta">Aceite</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" aria-labelledby="h2-simulador">
+      <h2 id="h2-simulador">Simulador — Ingresá tu gasto mensual (Bs.)</h2>
+      <div class="card">
+        <div class="form-grid">
+
+          <div class="campo">
+            <label for="pollo"> Pollo <span class="pct-badge">+78%</span></label>
+            <input type="number" id="pollo" name="pollo" min="0" step="0.01" placeholder="0.00" />
+            <span class="msg-error" id="err_pollo"></span>
+          </div>
+
+          <div class="campo">
+            <label for="otrasCarnes"> Otras carnes <span class="pct-badge">+30%</span></label>
+            <input type="number" id="otrasCarnes" name="otrasCarnes" min="0" step="0.01" placeholder="0.00" />
+            <span class="msg-error" id="err_otrasCarnes"></span>
+          </div>
+
+          <div class="campo">
+            <label for="papa"> Papa <span class="pct-badge">+60%</span></label>
+            <input type="number" id="papa" name="papa" min="0" step="0.01" placeholder="0.00" />
+            <span class="msg-error" id="err_papa"></span>
+          </div>
+
+          <div class="campo">
+            <label for="verduras"> Verduras <span class="pct-badge">+70%</span></label>
+            <input type="number" id="verduras" name="verduras" min="0" step="0.01" placeholder="0.00" />
+            <span class="msg-error" id="err_verduras"></span>
+          </div>
+
+          <div class="campo">
+            <label for="arroz"> Arroz <span class="pct-badge">+30%</span></label>
+            <input type="number" id="arroz" name="arroz" min="0" step="0.01" placeholder="0.00" />
+            <span class="msg-error" id="err_arroz"></span>
+          </div>
+
+          <div class="campo">
+            <label for="huevo"> Huevo <span class="pct-badge">+50%</span></label>
+            <input type="number" id="huevo" name="huevo" min="0" step="0.01" placeholder="0.00" />
+            <span class="msg-error" id="err_huevo"></span>
+          </div>
+
+          <div class="campo">
+            <label for="aceite"> Aceite <span class="pct-badge">+25%</span></label>
+            <input type="number" id="aceite" name="aceite" min="0" step="0.01" placeholder="0.00" />
+            <span class="msg-error" id="err_aceite"></span>
+          </div>
+
+        </div>
+
+        <div class="botones">
+          <button id="btnLimpiar" type="button" class="btn-limpiar">Limpiar</button>
+          <button id="btnCalcular" type="button" class="btn-calcular">Calcular impacto →</button>
+        </div>
+
+        <div id="mensajeError" role="alert"></div>
+      </div>
+    </section>
+
+    <section id="resultados" aria-live="polite">
+      <h2>Resultados del análisis</h2>
+
+      <div class="resumen-grid">
+        <div class="resumen-card">
+          <div class="rc-label">Total antes</div>
+          <div class="rc-valor" id="sumAntes">—</div>
+          <div class="rc-sub">Gasto original</div>
+        </div>
+        <div class="resumen-card rojo">
+          <div class="rc-label">Total ahora</div>
+          <div class="rc-valor" id="sumDespues">—</div>
+          <div class="rc-sub">Estimado actual</div>
+        </div>
+        <div class="resumen-card rojo">
+          <div class="rc-label">Diferencia</div>
+          <div class="rc-valor" id="sumDiff">—</div>
+          <div class="rc-sub">Bolivianos adicionales</div>
+        </div>
+        <div class="resumen-card naranja">
+          <div class="rc-label">Incremento</div>
+          <div class="rc-valor" id="sumPct">—</div>
+          <div class="rc-sub">Sobre la canasta total</div>
+        </div>
+      </div>
+
+      <div class="banner-impacto" id="bannerImpacto" role="status">
+        <div class="b-icono" id="bIcono"></div>
+        <div>
+          <div class="b-nivel">Nivel de impacto</div>
+          <div class="b-nombre" id="bNombre"></div>
+          <div class="b-desc" id="bDesc"></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Gasto original</th>
+                <th>Gasto actualizado</th>
+                <th style="text-align:right">Incremento</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody"></tbody>
+            <tfoot id="tablaFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="grafico-card">
+        <h3>Comparación del gasto mensual</h3>
+        <canvas id="miGrafico"></canvas>
+      </div>
+    </section>
+
+    <section id="casos-estudio" aria-labelledby="h2-casos">
+      <h2 id="h2-casos">Casos de estudio para probar</h2>
+      <p style="font-size: 14px; color: #5a7a99; margin-bottom: 16px;">
+        Hacé clic en "Usar este caso" para cargar los datos en el simulador automáticamente.
+      </p>
+
+      <div class="casos-grid">
+
+        <!-- Caso 1 -->
+        <article class="caso-card">
+          <h4>Caso 1 — Familia clase media (4 personas)</h4>
+          <p>Gasto mensual típico en una ciudad boliviana.</p>
+          <table class="caso-tabla">
+            <tr><td> Pollo</td><td>Bs. 300.00</td></tr>
+            <tr><td> Otras carnes</td><td>Bs. 200.00</td></tr>
+            <tr><td> Papa</td><td>Bs. 80.00</td></tr>
+            <tr><td> Verduras</td><td>Bs. 120.00</td></tr>
+            <tr><td> Arroz</td><td>Bs. 60.00</td></tr>
+            <tr><td> Huevo</td><td>Bs. 50.00</td></tr>
+            <tr><td> Aceite</td><td>Bs. 40.00</td></tr>
+          </table>
+          <button class="btn-caso" onclick="cargarCaso(300, 200, 80, 120, 60, 50, 40)">
+            ↑ Usar este caso
+          </button>
+        </article>
+
+        <!-- Caso 2 -->
+        <article class="caso-card">
+          <h4>Caso 2 — Familia de bajos ingresos (5 personas)</h4>
+          <p>Presupuesto ajustado, priorizan alimentos más baratos.</p>
+          <table class="caso-tabla">
+            <tr><td> Pollo</td><td>Bs. 150.00</td></tr>
+            <tr><td> Otras carnes</td><td>Bs. 80.00</td></tr>
+            <tr><td> Papa</td><td>Bs. 100.00</td></tr>
+            <tr><td> Verduras</td><td>Bs. 90.00</td></tr>
+            <tr><td> Arroz</td><td>Bs. 80.00</td></tr>
+            <tr><td> Huevo</td><td>Bs. 70.00</td></tr>
+            <tr><td> Aceite</td><td>Bs. 30.00</td></tr>
+          </table>
+          <button class="btn-caso" onclick="cargarCaso(150, 80, 100, 90, 80, 70, 30)">
+            ↑ Usar este caso
+          </button>
+        </article>
+
+        <!-- Caso 3 -->
+        <article class="caso-card">
+          <h4>Caso 3 — Persona soltera / estudiante</h4>
+          <p>Gastos básicos de una persona que vive sola.</p>
+          <table class="caso-tabla">
+            <tr><td> Pollo</td><td>Bs. 80.00</td></tr>
+            <tr><td> Otras carnes</td><td>Bs. 40.00</td></tr>
+            <tr><td> Papa</td><td>Bs. 30.00</td></tr>
+            <tr><td> Verduras</td><td>Bs. 40.00</td></tr>
+            <tr><td> Arroz</td><td>Bs. 25.00</td></tr>
+            <tr><td> Huevo</td><td>Bs. 20.00</td></tr>
+            <tr><td> Aceite</td><td>Bs. 15.00</td></tr>
+          </table>
+          <button class="btn-caso" onclick="cargarCaso(80, 40, 30, 40, 25, 20, 15)">
+            ↑ Usar este caso
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="sim-carburante" aria-labelledby="h2-carburante">
+      <h2 id="h2-carburante">Escenario A — Reserva de carburante</h2>
+      <div class="card">
+        <p style="font-size:13px; color:#7a9ab5; margin-bottom:18px;">
+          Calculá cuántos días durará la reserva de una estación de servicio.<br>
+          Fórmula: <strong>Reserva diaria = reserva anterior + reabastecimiento − consumo</strong>
+        </p>
+        <div class="form-grid">
+          <div class="campo"><label for="c_reserva">Reserva inicial (litros)</label><input type="number" id="c_reserva" min="0" step="1" placeholder="Ej: 10000" /><span class="msg-error" id="err_c_reserva"></span></div>
+          <div class="campo"><label for="c_consumo">Consumo diario (litros)</label><input type="number" id="c_consumo" min="0" step="1" placeholder="Ej: 1200" /><span class="msg-error" id="err_c_consumo"></span></div>
+          <div class="campo"><label for="c_reabast">Reabastecimiento diario (litros)</label><input type="number" id="c_reabast" min="0" step="1" placeholder="Ej: 300" /><span class="msg-error" id="err_c_reabast"></span></div>
+          <div class="campo"><label for="c_critico">Nivel crítico (litros)</label><input type="number" id="c_critico" min="0" step="1" placeholder="Ej: 2000" /><span class="msg-error" id="err_c_critico"></span></div>
+        </div>
+        <div class="botones"><button type="button" class="btn-limpiar" onclick="limpiarCarburante()">Limpiar</button><button type="button" class="btn-calcular" onclick="calcularCarburante()">Calcular →</button></div>
+        <div id="err_carb_global" style="color:#c0392b; font-size:13px; margin-top:10px;"></div>
+        <div id="res_carburante" style="display:none; margin-top:20px;">
+          <div class="resumen-grid">
+            <div class="resumen-card"><div class="rc-label">Días hasta nivel crítico</div><div class="rc-valor" id="c_dias">—</div></div>
+            <div class="resumen-card rojo"><div class="rc-label">Consumo neto diario</div><div class="rc-valor" id="c_neto">—</div></div>
+            <div class="resumen-card naranja"><div class="rc-label">Reserva al día crítico</div><div class="rc-valor" id="c_reserva_final">—</div></div>
+          </div>
+          <div id="c_alerta" style="margin-top:12px; padding:12px 16px; border-radius:6px; font-size:14px; font-weight:600;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sim-transporte" aria-labelledby="h2-transporte">
+      <h2 id="h2-transporte">Escenario C — Costo de transporte con desvío</h2>
+      <div class="card">
+        <p style="font-size:13px; color:#7a9ab5; margin-bottom:18px;">
+          Calculá cuánto aumenta el gasto de transporte al tomar rutas más largas por bloqueos.<br>
+          Fórmula: <strong>Costo adicional = (km desvío − km normal) × costo/km × viajes</strong>
+        </p>
+        <div class="form-grid">
+          <div class="campo"><label for="t_normal">Distancia normal (km)</label><input type="number" id="t_normal" min="0" step="0.1" placeholder="Ej: 10" /><span class="msg-error" id="err_t_normal"></span></div>
+          <div class="campo"><label for="t_desvio">Distancia con desvío (km)</label><input type="number" id="t_desvio" min="0" step="0.1" placeholder="Ej: 16" /><span class="msg-error" id="err_t_desvio"></span></div>
+          <div class="campo"><label for="t_costo_km">Costo por km (Bs.)</label><input type="number" id="t_costo_km" min="0" step="0.01" placeholder="Ej: 2" /><span class="msg-error" id="err_t_costo_km"></span></div>
+          <div class="campo"><label for="t_viajes">Viajes por semana</label><input type="number" id="t_viajes" min="0" step="1" placeholder="Ej: 5" /><span class="msg-error" id="err_t_viajes"></span></div>
+        </div>
+        <div class="botones"><button type="button" class="btn-limpiar" onclick="limpiarTransporte()">Limpiar</button><button type="button" class="btn-calcular" onclick="calcularTransporte()">Calcular →</button></div>
+        <div id="err_trans_global" style="color:#c0392b; font-size:13px; margin-top:10px;"></div>
+        <div id="res_transporte" style="display:none; margin-top:20px;">
+          <div class="resumen-grid">
+            <div class="resumen-card"><div class="rc-label">Costo normal (semanal)</div><div class="rc-valor" id="t_costo_normal">—</div></div>
+            <div class="resumen-card rojo"><div class="rc-label">Costo con desvío (semanal)</div><div class="rc-valor" id="t_costo_desvio">—</div></div>
+            <div class="resumen-card rojo"><div class="rc-label">Gasto adicional semanal</div><div class="rc-valor" id="t_adicional_sem">—</div></div>
+            <div class="resumen-card naranja"><div class="rc-label">Gasto adicional mensual</div><div class="rc-valor" id="t_adicional_mes">—</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusiones" aria-labelledby="h2-conclusiones">
+      <h2 id="h2-conclusiones">Conclusiones</h2>
+      <div class="card">
+        <p>
+          Este simulador muestra cómo los bloqueos y crisis de abastecimiento tienen un
+          impacto directo en el presupuesto familiar. El incremento acumulado puede
+          representar entre el 30% y más del 55% del gasto mensual habitual.
+        </p>
+        <p>
+          Las familias de menores ingresos son las más afectadas, ya que destinan
+          una proporción mayor de su presupuesto a alimentos básicos.
+        </p>
+        <ul>
+          <li>El pollo es el producto con mayor impacto (+78%), siendo la principal fuente de proteína en Bolivia.</li>
+          <li>Las verduras y la papa, base de la dieta andina, también registran aumentos considerables.</li>
+          <li>Un incremento global superior al 55% se clasifica como Impacto Crítico y compromete la seguridad alimentaria.</li>
+          <li>Conocer los precios reales ayuda a tomar mejores decisiones de compra en épocas de crisis.</li>
+          <li>Los datos usados son referenciales con fines educativos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="creditos" aria-labelledby="h2-creditos">
+      <h2 id="h2-creditos">Créditos</h2>
+      <div class="card">
+        <table class="creditos-tabla">
+          <tr><td>Estudiante</td><td>Miguel Angel Condori Copa</td></tr>
+          <tr><td>Materia</td><td>Programación Web I</td></tr>
+          <tr><td>Proyecto</td><td>Simulador de Impacto Económico Familiar</td></tr>
+          <tr><td>Escenario</td><td>A,B,C</td></tr>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Proyecto universitario · Programación Web I · Los datos son referenciales con fines educativos.</p>
+  </footer>
+
+
+</body>
+</html>
